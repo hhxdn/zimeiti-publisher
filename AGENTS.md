@@ -111,6 +111,9 @@ node scripts/run-tests.js
 
 - 查找顺序：`*_TEST_CHROME` / `MATRIXMEDIA_TEST_BROWSER_EXECUTABLE` 环境变量 → 项目 `.cache/browsers/**/chrome.exe` → playwright 自带 chromium → 本机 Chrome / Edge。
 - 全都没找到时脚本打印 `SKIP:` 并以 **退出码 77** 结束，`run-tests.js` 把它计入「跳过」而不是失败（缺抓包凭证的 `bilibili-stats` / `sph-stats` 同此约定）。因此**不要**再把「本机没装浏览器」当成测试失败去改被测代码。
+- 完整用法 / 验收数字 / 排错表见 `docs/测试环境内置浏览器.md`；`node scripts/audit-test-browser-usage.js` 可体检是否还有测试写死本机 Chrome（期望 `OK=7，BAD=0`）。
+
+> **遇到"以前解决过"的问题，先查 `docs/技能与文档索引.md`**：按场景列了该用哪个技能（双仓 `hhxdn/doubao-skills`、`hhxdn/deepseek-skills`）、项目里哪个脚本、哪份文档；解决完新问题请补一行回该表。
 
 ## 代码风格 / 约定
 
